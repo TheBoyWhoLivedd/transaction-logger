@@ -1,0 +1,199 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: 'Inter';
+  src: url('/fonts/Inter-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Inter';
+  src: url('/fonts/Inter-Medium.ttf') format('truetype');
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Inter';
+  src: url('/fonts/Inter-SemiBold.ttf') format('truetype');
+  font-weight: 600;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Inter';
+  src: url('/fonts/Inter-ExtraBold.ttf') format('truetype');
+  font-weight: 800;
+  font-style: normal;
+}
+
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --body: 210, 40%, 96%;
+    --foreground: 222.2 84% 4.9%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 20 14.3% 4.1%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 20 14.3% 4.1%;
+
+    --primary: 24 9.8% 10%;
+    --primary-foreground: 60 9.1% 97.8%;
+
+    --secondary: 60 4.8% 95.9%;
+    --secondary-foreground: 24 9.8% 10%;
+
+    --muted: 60 4.8% 95.9%;
+    --muted-foreground: 25 5.3% 44.7%;
+
+    --accent: 210 40% 96.1%;
+    --accent-foreground: 222.2 47.4% 11.2%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 60 9.1% 97.8%;
+
+    --border: 20 5.9% 90%;
+    --input: 20 5.9% 90%;
+    --ring: 20 14.3% 4.1%;
+
+    --radius: 0.5rem;
+  }
+
+  .dark {
+    /* --background: 222.2 84% 4.9%; */
+    /* --background: 217 32.6% 17.5%; */
+    --background: 0 0% 12.5%;
+    /* --body: 222, 47%, 11%; */
+    --body: 0, 0%, 6%;
+    --foreground: 210 40% 98%;
+
+    /* --card: 222.2 84% 4.9%; */
+    /* --card: 217 32.6% 17.5%; */
+    --card: 0 0% 12.5%;
+    --card-foreground: 210 40% 98%;
+
+    /* --popover: 217 32.6% 17.5%; */
+    --popover: 0 0% 12.5%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 60 9.1% 97.8%;
+    --primary-foreground: 24 9.8% 10%;
+
+    --secondary: 12 6.5% 15.1%;
+    --secondary-foreground: 60 9.1% 97.8%;
+
+    --muted: 12 6.5% 15.1%;
+    --muted-foreground: 24 5.4% 63.9%;
+
+    --accent: 0 0% 25%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 60 9.1% 97.8%;
+
+    --border: 12 6.5% 15.1%;
+    --input: 12 6.5% 15.1%;
+    --ring: 24 5.7% 82.9%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-body text-foreground;
+    font-family: 'Inter', Arial, sans-serif;
+    font-size: 14px;
+  }
+}
+
+
+@layer utilities {
+  .text-gradient {
+    background: linear-gradient(
+      to right bottom,
+      rgb(255, 255, 255) 30%,
+      rgba(255, 255, 255, 0.38)
+    );
+    background-clip: text;
+    color: transparent;
+  }
+
+  .mask-keyboard {
+    mask-image: linear-gradient(
+      transparent 0%,
+      rgba(0, 0, 0, 0.57) 33.98%,
+      black 100%
+    );
+  }
+
+  .mask-linear-faded {
+    mask-image: linear-gradient(black, transparent 70%);
+  }
+
+  .mask-radial-faded {
+    mask-image: radial-gradient(
+      circle at center center,
+      black,
+      transparent 80%
+    );
+  }
+
+  .mask-shortcutkeys {
+    mask-image: linear-gradient(
+      to right,
+      transparent,
+      black 40%,
+      black calc(60%),
+      transparent 100%
+    );
+  }
+
+  .text-shadow {
+    text-shadow: rgb(0 0 0 / 56%) 0px 3px 12px;
+  }
+}
+
+.hidden-below-1000 {
+  @apply hidden;
+}
+@media (min-width: 1000px) {
+  .hidden-below-1000 {
+    @apply block;
+  }
+}
+
+@media (min-width: 576px) and (max-width: 1000px) {
+  .hidden-below-1000 {
+    @apply hidden;
+  }
+}
+
+@media (max-width: 576px) {
+  .hidden-below-1000 {
+    @apply block;
+  }
+}
+
+html {
+  @apply font-sans text-gray-200;
+
+}
+
+.highlighted-keys .active rect:first-child {
+  fill-opacity: 0.4;
+}
+
+.highlighted-keys .active rect:not(:first-child) {
+  stroke-opacity: 1;
+}
+
+.highlighted-keys .active path {
+  fill-opacity: 1;
+}

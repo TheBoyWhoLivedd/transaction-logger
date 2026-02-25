@@ -1,0 +1,19 @@
+{
+  "name": "save",
+  "version": "1.0.0",
+  "description": "AI-powered personal finance management app",
+  "private": true,
+  "scripts": {
+    "dev:client": "cd client && pnpm dev",
+    "dev:server": "cd server && pnpm dev",
+    "install:all": "cd client && pnpm install && cd ../server && pnpm install",
+    "build:client": "cd client && pnpm build",
+    "build:server": "cd server && pnpm build",
+    "db:migrate": "cd server && npx prisma migrate dev",
+    "db:generate": "cd server && npx prisma generate",
+    "db:seed": "cd server && pnpm seed",
+    "db:studio": "cd server && npx prisma studio"
+  },
+  "license": "MIT",
+  "author": "Ayesigwa Ronnie"
+}
